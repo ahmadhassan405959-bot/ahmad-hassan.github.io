@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad | Biology Research Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #050d1a;
+    --navy-2: #091425;
+    --navy-3: #0d1e38;
+    --navy-card: #0a1628;
+    --teal: #00d4b4;
+    --teal-dim: #00a88e;
+    --teal-glow: rgba(0, 212, 180, 0.15);
+    --teal-subtle: rgba(0, 212, 180, 0.06);
+    --text: #e8f0fe;
+    --text-muted: #7a9cc4;
+    --text-dim: #3d5a7a;
+    --border: rgba(0, 212, 180, 0.12);
+    --border-dim: rgba(255,255,255,0.05);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border-dim) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-dim) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 30%, transparent 100%);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: rgba(5, 13, 26, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10vw;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,180,0.12) 0%, transparent 65%);
+    top: -100px; right: -150px;
+    pointer-events: none;
+    animation: pulse-glow 6s ease-in-out infinite alternate;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,120,212,0.08) 0%, transparent 65%);
+    bottom: 50px; left: -100px;
+    pointer-events: none;
+    animation: pulse-glow 8s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes pulse-glow {
+    from { opacity: 0.6; transform: scale(1); }
+    to   { opacity: 1;   transform: scale(1.08); }
+  }
+
+  .hero-content {
+    max-width: 800px;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fade-up 0.8s ease forwards 0.2s;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--teal);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fade-up 0.8s ease forwards 0.35s;
+  }
+
+  .hero-name span {
+    background: linear-gradient(135deg, var(--teal) 0%, #4aeaff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+    opacity: 0;
+    animation: fade-up 0.8s ease forwards 0.5s;
+  }
+
+  .hero-tagline {
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fade-up 0.8s ease forwards 0.65s;
+  }
+
+  .hero-tagline strong { color: var(--text); font-weight: 500; }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fade-up 0.8s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    background: var(--teal);
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    background: #4aeaff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,180,0.3);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    background: transparent;
+    color: var(--teal);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--teal);
+    background: var(--teal-subtle);
+    transform: translateY(-2px);
+  }
+
+  /* scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 10vw;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fade-up 0.8s ease forwards 1.2s;
+  }
+
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--text-dim);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--teal);
+    animation: scroll-progress 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-progress {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 10vw;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: 3.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--navy-2);
+    border-top: 1px solid var(--border-dim);
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-size: 0.975rem;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    padding: 1.75rem;
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
+
+  .stat-card:hover { border-color: var(--teal-dim); }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+
+  .skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    padding: 2rem;
+    background: var(--navy-card);
+    border: 1px solid var(--border-dim);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-group::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--teal-subtle);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-group:hover { border-color: var(--border); }
+  .skill-group:hover::after { opacity: 1; }
+
+  .skill-group-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .skill-group-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: rgba(0,212,180,0.06);
+    border: 1px solid var(--border-dim);
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover {
+    color: var(--teal);
+    border-color: var(--border);
+    background: var(--teal-subtle);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--navy-2); border-top: 1px solid var(--border-dim); }
+
+  .projects-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 2.5rem;
+    background: var(--navy-card);
+    border: 1px solid var(--border-dim);
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--teal);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border);
+    background: var(--navy-3);
+    transform: translateX(4px);
+  }
+
+  .project-card:hover::before { transform: scaleY(1); }
+
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3.5rem;
+    color: var(--border);
+    line-height: 1;
+    user-select: none;
+    transition: color 0.3s;
+    min-width: 60px;
+  }
+
+  .project-card:hover .project-num { color: var(--teal-glow); }
+
+  .project-body {}
+
+  .project-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    max-width: 680px;
+  }
+
+  .project-highlight {
+    padding: 0.9rem 1.1rem;
+    background: var(--teal-subtle);
+    border-left: 2px solid var(--teal);
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .project-highlight strong { font-style: normal; font-weight: 500; color: var(--teal); }
+
+  .project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tool-chip {
+    padding: 0.25rem 0.7rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--teal-dim);
+    border: 1px solid rgba(0,212,180,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  .project-arrow {
+    font-size: 1.5rem;
+    color: var(--text-dim);
+    transition: all 0.3s;
+    align-self: center;
+  }
+
+  .project-card:hover .project-arrow {
+    color: var(--teal);
+    transform: translateX(4px);
+  }
+
+  /* ── PIPELINE VISUAL ── */
+  .pipeline-section {
+    margin-top: 4rem;
+    padding: 2.5rem;
+    background: var(--navy-card);
+    border: 1px solid var(--border-dim);
+  }
+
+  .pipeline-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.75rem;
+  }
+
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
+  .pipeline-step {
+    display: flex;
+    align-items: center;
+  }
+
+  .pipeline-node {
+    padding: 0.6rem 1.1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text);
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .pipeline-node:hover {
+    background: var(--teal-subtle);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .pipeline-arrow {
+    padding: 0 0.5rem;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); border-top: 1px solid var(--border-dim); }
+
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-lead {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-lead span { color: var(--teal); }
+
+  .contact-sub {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--navy-card);
+    border: 1px solid var(--border-dim);
+    text-decoration: none;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+
+  .contact-item:hover {
+    border-color: var(--border);
+    background: var(--teal-subtle);
+    transform: translateX(4px);
+  }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--teal-subtle);
+    border: 1px solid var(--border);
+    color: var(--teal);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.15rem;
+  }
+
+  .contact-item-value {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .contact-right {
+    padding: 2.5rem;
+    background: var(--navy-card);
+    border: 1px solid var(--border-dim);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-right::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
+
+  .contact-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-message {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .contact-message strong { color: var(--text); font-weight: 500; }
+
+  .availability {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .avail-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 10vw;
+    border-top: 1px solid var(--border-dim);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 6vw; }
+    .nav-links { display: none; }
+    section { padding: 4rem 6vw; }
+    #hero { padding: 0 6vw; }
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .project-card { grid-template-columns: 1fr; gap: 1rem; }
+    .project-num { font-size: 2rem; }
+    .project-arrow { display: none; }
+    .pipeline { flex-direction: column; align-items: flex-start; }
+    .pipeline-arrow { transform: rotate(90deg); }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Ahmad.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Biology Research Assistant</div>
+    <h1 class="hero-name">Ahmad<br><span>Bioinformatician.</span></h1>
+    <p class="hero-title">Biotechnology & Bioinformatics — UMT Lahore</p>
+    <p class="hero-tagline">
+      Building <strong>multi-omics pipelines</strong> to decode disease at the molecular level.
+      From transcriptomics to metabolomics — I connect data layers to find the biology that matters.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#projects">View Projects →</a>
+      <a class="btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — Background</div>
+  <h2 class="section-title reveal">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a <strong>Biotechnology & Bioinformatics graduate from UMT Lahore</strong>,
+        working at the intersection of biology, data science, and AI-driven discovery.
+      </p>
+      <p>
+        My core research focuses on <strong>pediatric versus adult asthma molecular signatures</strong>,
+        integrating transcriptomics, proteomics, and metabolomics datasets to identify
+        cross-cohort biomarker candidates — work I'm currently preparing for publication.
+      </p>
+      <p>
+        I'm deeply interested in <strong>epigenetic markers as predictors of disease onset, biological
+        aging, and mortality</strong> — and in building AI-powered systems that can forecast disease
+        before symptoms emerge using real-time patient data. I want to work within AI research teams
+        pushing the frontier of <strong>precision medicine and longevity science</strong>.
+      </p>
+      <p>
+        Outside the terminal, I explore end-to-end AI pipelines — recently building a
+        <strong>RAG chatbot with local LLMs</strong> to understand how intelligent retrieval
+        can power clinical decision support and real-world biomedical applications.
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Datasets Integrated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Omics Layers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">125</div>
+        <div class="stat-label">Shared GO Terms Found</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Research Projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 — Capabilities</div>
+  <h2 class="section-title reveal">Technical Skills</h2>
+  <div class="skills-container">
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">⚗️</span>
+      <div class="skill-group-name">R / Bioconductor</div>
+      <div class="skill-tags">
+        <span class="skill-tag">DESeq2</span>
+        <span class="skill-tag">limma</span>
+        <span class="skill-tag">clusterProfiler</span>
+        <span class="skill-tag">ggplot2</span>
+        <span class="skill-tag">ggrepel</span>
+        <span class="skill-tag">EnhancedVolcano</span>
+        <span class="skill-tag">pheatmap</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">🐍</span>
+      <div class="skill-group-name">Python</div>
+      <div class="skill-tags">
+        <span class="skill-tag">pandas</span>
+        <span class="skill-tag">biopython</span>
+        <span class="skill-tag">data pipelines</span>
+        <span class="skill-tag">matplotlib</span>
+        <span class="skill-tag">scipy</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">🧬</span>
+      <div class="skill-group-name">Multi-Omics</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Transcriptomics</span>
+        <span class="skill-tag">Proteomics</span>
+        <span class="skill-tag">Metabolomics</span>
+        <span class="skill-tag">DEA</span>
+        <span class="skill-tag">GO/KEGG Enrichment</span>
+        <span class="skill-tag">Pathway Integration</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">🔬</span>
+      <div class="skill-group-name">NGS & Metagenomics</div>
+      <div class="skill-tags">
+        <span class="skill-tag">NGS Analysis</span>
+        <span class="skill-tag">Metagenomics</span>
+        <span class="skill-tag">16S rRNA Analysis</span>
+        <span class="skill-tag">Taxonomic Profiling</span>
+        <span class="skill-tag">Read QC & Trimming</span>
+        <span class="skill-tag">Sequence Alignment</span>
+        <span class="skill-tag">QIIME2 / DADA2</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">🗄️</span>
+      <div class="skill-group-name">Databases & Resources</div>
+      <div class="skill-tags">
+        <span class="skill-tag">GEO</span>
+        <span class="skill-tag">PRIDE</span>
+        <span class="skill-tag">MassIVE</span>
+        <span class="skill-tag">PubChem</span>
+        <span class="skill-tag">HMDB</span>
+        <span class="skill-tag">UniProt</span>
+        <span class="skill-tag">STRING</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">🤖</span>
+      <div class="skill-group-name">AI / Automation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">RAG pipelines</span>
+        <span class="skill-tag">n8n</span>
+        <span class="skill-tag">Ollama</span>
+        <span class="skill-tag">Supabase pgvector</span>
+        <span class="skill-tag">LLM integration</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">📄</span>
+      <div class="skill-group-name">Research & Communication</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Scientific Writing</span>
+        <span class="skill-tag">Lit Review</span>
+        <span class="skill-tag">Biomarker Discovery</span>
+        <span class="skill-tag">Microbiome Basics</span>
+        <span class="skill-tag">Data Viz</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">📣</span>
+      <div class="skill-group-name">Digital Marketing & Ads</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Social Media Marketing</span>
+        <span class="skill-tag">Meta Ads</span>
+        <span class="skill-tag">Content Strategy</span>
+        <span class="skill-tag">Audience Targeting</span>
+        <span class="skill-tag">Campaign Management</span>
+        <span class="skill-tag">Analytics & Insights</span>
+        <span class="skill-tag">Brand Positioning</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <span class="skill-group-icon">🤝</span>
+      <div class="skill-group-name">Sales & Business Development</div>
+      <div class="skill-tags">
+        <span class="skill-tag">B2B / B2C Sales</span>
+        <span class="skill-tag">Client Relationship Mgmt</span>
+        <span class="skill-tag">Lead Generation</span>
+        <span class="skill-tag">Negotiation</span>
+        <span class="skill-tag">Product Pitching</span>
+        <span class="skill-tag">CRM Tools</span>
+        <span class="skill-tag">Closing Deals</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 — Work</div>
+  <h2 class="section-title reveal">Selected Projects</h2>
+  <div class="projects-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-body">
+        <div class="project-type">Research Project · Multi-Omics · In Progress</div>
+        <h3 class="project-title">Multi-Omics Integration Reveals Converging Immune and Metabolic Dysregulation in Pediatric and Adult Asthma</h3>
+        <p class="project-desc">
+          Integrated 10 publicly available datasets across three omics layers — transcriptomics, proteomics, and metabolomics — to characterize age-specific and shared molecular signatures of asthma. Differential analysis, pathway enrichment (g:Profiler / WebGestalt / MetaboAnalyst), and cross-omics KEGG integration were performed to identify biologically convergent signals reproducible across independent cohorts and platforms.
+        </p>
+        <div class="project-highlight">
+          <strong>Key Findings:</strong> Complement &amp; coagulation cascades, cell adhesion / ECM remodeling, and lipid metabolic reprogramming emerged as the most consistent cross-age, cross-omics signatures. Pediatric asthma showed a tryptophan–kynurenine immunometabolic shift and cytotoxic immune suppression; adult asthma was marked by neutrophil extracellular traps, platelet activation, and vascular remodeling. 2,396 DEGs · 1,687 proteins tested · 379 significant metabolites identified.
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1.25rem;">
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Transcriptomics (GEO)</div>
+            GSE27011 (Pediatric) · GSE69683, GSE43696, GSE11055 (Adult)
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Proteomics (PRIDE)</div>
+            PXD033315, PXD034996, PXD050231 (Pediatric) · PMID31571934 (Adult)
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Metabolomics (Metabolomics Workbench)</div>
+            ST001383 (Pediatric Urine) · ST004241 (Adult Serum)
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Cross-Omics Integration</div>
+            110 shared KEGG pathways (Pediatric) · 30 shared KEGG pathways (Adult)
+          </div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-chip">R</span>
+          <span class="tool-chip">limma</span>
+          <span class="tool-chip">ggplot2</span>
+          <span class="tool-chip">EnhancedVolcano</span>
+          <span class="tool-chip">g:Profiler</span>
+          <span class="tool-chip">WebGestalt</span>
+          <span class="tool-chip">MetaboAnalyst</span>
+          <span class="tool-chip">Python</span>
+          <span class="tool-chip">GEO · PRIDE · Metabolomics Workbench</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-body">
+        <div class="project-type">Internship Project · Plant Genomics · UMT Lahore</div>
+        <h3 class="project-title">Trihelix Transcription Factor Family — <em>Oryza sativa</em> Heat Stress</h3>
+        <p class="project-desc">
+          Genome-wide identification and characterization of the trihelix transcription factor family
+          in <em>Oryza sativa</em> under heat stress. Executed a complete bioinformatics pipeline from
+          homolog discovery through structural and functional characterization, culminating in
+          expression profiling and protein interaction network analysis.
+        </p>
+        <div class="project-highlight">
+          <strong>Full Pipeline:</strong> BLAST (Arabidopsis query → Oryza genome) → Pfam/CDD batch domain search → Multiple Sequence Alignment → Phylogenetic Tree → Motif Analysis → Chromosome Mapping → Gene Structure Visualization → Promoter Analysis → RNA Expression Profiling → Protein–Protein Interaction (STRING)
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1.25rem;">
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Identification</div>
+            BLAST homology search, Pfam/CDD domain validation, MSA
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Characterization</div>
+            Phylogenetic tree, motif analysis, chromosome mapping, gene structure
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Regulation</div>
+            Promoter cis-element analysis, stress-responsive motifs
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Expression & Interaction</div>
+            RNA expression profiling, PPI network via STRING
+          </div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-chip">BLAST</span>
+          <span class="tool-chip">Pfam / CDD</span>
+          <span class="tool-chip">MSA</span>
+          <span class="tool-chip">Phylogenetics</span>
+          <span class="tool-chip">Motif Analysis</span>
+          <span class="tool-chip">Chromosome Mapping</span>
+          <span class="tool-chip">Gene Structure</span>
+          <span class="tool-chip">Promoter Analysis</span>
+          <span class="tool-chip">RNA Profiling</span>
+          <span class="tool-chip">STRING</span>
+          <span class="tool-chip">R</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-body">
+        <div class="project-type">Independent Project · Microbiome Research &amp; Science Communication</div>
+        <h3 class="project-title">Gut Microbiome-Derived Biomarkers in Metabolic Health</h3>
+        <p class="project-desc">
+          A systematic literature-based evidence synthesis mapping clinically validated and emerging
+          biomarkers across gut health, inflammation, and metabolic disease. Integrated findings from
+          24 peer-reviewed studies across three omics layers, curating a structured biomarker evidence
+          table with clinical relevance, measurement matrix, and evidence grading.
+        </p>
+        <div class="project-highlight">
+          <strong>Key Output:</strong> Evidence-graded panel of 12 biomarkers (including zonulin,
+          fecal calprotectin, TMAO, butyrate, and microbial taxa) — directly relevant to
+          microbiome and wellness research. Includes science communication outputs translating
+          findings into evidence-based social media content.
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:1.25rem 0;">
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Biomarker Categories</div>
+            Gut permeability, Inflammation, Metabolic, Microbiome-derived
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Outputs</div>
+            Evidence table · Distribution charts · Science communication posts
+          </div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-chip">Literature Review</span>
+          <span class="tool-chip">Biomarker Discovery</span>
+          <span class="tool-chip">Microbiome</span>
+          <span class="tool-chip">Gut-Brain Axis</span>
+          <span class="tool-chip">Data Visualization</span>
+          <span class="tool-chip">Science Writing</span>
+          <span class="tool-chip">PubMed</span>
+          <span class="tool-chip">Evidence Synthesis</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-body">
+        <div class="project-type">Independent Project · AI Engineering</div>
+        <h3 class="project-title">AI Chatbot for Business Automation (RAG Pipeline)</h3>
+        <p class="project-desc">
+          Designed and deployed a retrieval-augmented generation chatbot using entirely local,
+          open-source components. The pipeline handles document ingestion, semantic embedding,
+          vector-based retrieval, and LLM response generation — with no external API dependency.
+        </p>
+        <div class="project-highlight">
+          <strong>Biomedical Application:</strong> This same architecture can power intelligent
+          literature assistants, clinical decision support tools, and AI-driven health Q&A systems
+          — directly applicable to predictive medicine and epigenomics research pipelines.
+        </div>
+        <div class="project-tools">
+          <span class="tool-chip">n8n</span>
+          <span class="tool-chip">Supabase pgvector</span>
+          <span class="tool-chip">Ollama</span>
+          <span class="tool-chip">llama3.2</span>
+          <span class="tool-chip">nomic-embed-text</span>
+          <span class="tool-chip">RAG</span>
+          <span class="tool-chip">Vector Embeddings</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <!-- PROJECT 5 -->
+    <div class="project-card reveal">
+      <div class="project-num">05</div>
+      <div class="project-body">
+        <div class="project-type">Research Interest · Epigenomics · AI Predictive Medicine</div>
+        <h3 class="project-title">Epigenetic Clocks, Disease Prediction & Mortality Modelling with AI</h3>
+        <p class="project-desc">
+          My primary research ambition is to work within an AI team studying how epigenetic markers —
+          DNA methylation patterns, histone modifications, and chromatin accessibility signatures —
+          can serve as early-warning signals for disease onset, accelerated biological aging, and
+          mortality risk. Epigenetic clocks (Horvath, GrimAge, PhenoAge) have demonstrated
+          extraordinary predictive power; the next frontier is integrating them with real-time
+          clinical data using machine learning to move medicine from reactive to truly predictive.
+        </p>
+        <div class="project-highlight">
+          <strong>Core Research Questions:</strong> Can we train multi-modal AI models on epigenomic
+          + clinical features to predict disease 5–10 years before diagnosis? How do methylation
+          dynamics encode aging trajectories differently across tissue types and disease states?
+          Can mortality risk be modelled at a population and individual level using accessible
+          biomarker panels?
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1.25rem;">
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Epigenomics Focus</div>
+            DNA methylation clocks · Histone PTMs · ATAC-seq · CpG site analysis
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">AI / Prediction Layer</div>
+            ML risk models · Patient data integration · Early-warning systems
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Disease Targets</div>
+            Cancer · Neurodegeneration · Cardiometabolic disease · Immunosenescence
+          </div>
+          <div style="padding:0.75rem 1rem;background:var(--teal-subtle);border:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;">Clinical Data Sources</div>
+            EHR integration · Labs & vitals · Longitudinal patient cohorts
+          </div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-chip">Epigenomics</span>
+          <span class="tool-chip">DNA Methylation</span>
+          <span class="tool-chip">Biological Aging</span>
+          <span class="tool-chip">ML Risk Modelling</span>
+          <span class="tool-chip">Multi-Omics</span>
+          <span class="tool-chip">Clinical AI</span>
+          <span class="tool-chip">Predictive Medicine</span>
+          <span class="tool-chip">GEO / ENCODE</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+  </div>
+
+  <!-- PIPELINE VISUAL -->
+  <div class="pipeline-section reveal">
+    <div class="pipeline-title">Multi-Omics Integration Pipeline</div>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="pipeline-node">Raw Data (GEO / PRIDE / MassIVE)</div>
+        <div class="pipeline-arrow">›</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-node">Normalization & QC</div>
+        <div class="pipeline-arrow">›</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-node">DEA (limma / DESeq2)</div>
+        <div class="pipeline-arrow">›</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-node">GO / KEGG (g:Profiler / WebGestalt)</div>
+        <div class="pipeline-arrow">›</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-node">Cross-Omics Integration</div>
+        <div class="pipeline-arrow">›</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-node">Biomarker Candidates</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--navy);border-top:1px solid var(--border-dim);">
+  <div class="section-label">04 — Experience</div>
+  <h2 class="section-title reveal">Beyond the Lab</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+
+    <div class="stat-card reveal" style="padding:2rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--teal);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;">Sales Experience</div>
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:0.75rem;">Salesman / Business Development</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;margin-bottom:1rem;">
+        Hands-on experience in direct and consultative sales — building client relationships, pitching products, 
+        handling objections, and consistently closing. Developed strong communication and persuasion skills 
+        applicable to research partnerships, stakeholder presentations, and startup environments.
+      </p>
+      <div class="project-tools" style="margin-top:0.5rem;">
+        <span class="tool-chip">Client Management</span>
+        <span class="tool-chip">Lead Generation</span>
+        <span class="tool-chip">Negotiation</span>
+        <span class="tool-chip">Closing</span>
+      </div>
+    </div>
+
+    <div class="stat-card reveal" style="padding:2rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--teal);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;">Digital Marketing</div>
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:0.75rem;">Social Media Ads & Marketing</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;margin-bottom:1rem;">
+        Managed social media advertising campaigns including Meta Ads — handling audience targeting, 
+        creative strategy, budget management, and performance analytics. Comfortable translating 
+        complex ideas (like biomarkers and wellness science) into clear, engaging content for diverse audiences.
+      </p>
+      <div class="project-tools" style="margin-top:0.5rem;">
+        <span class="tool-chip">Meta Ads</span>
+        <span class="tool-chip">Content Strategy</span>
+        <span class="tool-chip">Campaign Analytics</span>
+        <span class="tool-chip">Audience Targeting</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">05 — Connect</div>
+  <div class="contact-wrap">
+    <div>
+      <h2 class="contact-lead reveal">
+        Let's talk<br><span>research.</span>
+      </h2>
+      <p class="contact-sub reveal">
+        Open to research roles, collaborations, and opportunities in epigenomics,
+        AI-driven disease prediction, and multi-omics biomarker discovery.
+      </p>
+      <div class="contact-items reveal">
+        <a class="contact-item" href="mailto:ahmadhassan405959@gmail.com">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">ahmadhassan405959@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/ahmad-hassan-626ba1367" target="_blank">
+          <div class="contact-icon">in</div>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value">linkedin.com/in/ahmad-hassan-626ba1367</div>
+          </div>
+        </a>
+        <a class="contact-item" href="https://wa.me/923217949414" target="_blank">
+          <div class="contact-icon" style="font-size:1rem;">💬</div>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-value">+92 321 7949414</div>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-value">Lahore, Pakistan — UMT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right reveal">
+      <div class="contact-note">Research Vision</div>
+      <p class="contact-message">
+        My goal is to work with an <strong>AI research team</strong> tackling the hardest problems
+        in predictive medicine — specifically the use of <strong>epigenetic markers to model disease
+        onset, biological aging, and mortality risk</strong>. DNA methylation clocks, histone
+        modification patterns, and chromatin accessibility data hold signals that traditional
+        diagnostics miss entirely.
+        <br><br>
+        Alongside that, I want to build and deploy <strong>AI systems that predict disease before
+        it happens</strong> — using live patient data (labs, vitals, clinical history) to flag
+        risk years ahead of symptom onset. The infrastructure for this exists; what's needed is
+        the biological and computational rigour to make it trustworthy.
+        <br><br>
+        I bring a proven ability to integrate complex multi-omics datasets, build AI pipelines
+        from scratch, and communicate findings clearly — and I'm eager to channel all of it into
+        <strong>research that genuinely extends and saves lives</strong>.
+      </p>
+      <div class="availability">
+        <div class="avail-dot"></div>
+        Available for Interviews &amp; Opportunities
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2025 Ahmad — UMT Lahore</div>
+  <div class="footer-right">Bioinformatics · Multi-Omics · AI Research</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--teal)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
